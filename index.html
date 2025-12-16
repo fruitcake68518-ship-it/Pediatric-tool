@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>兒科工具首頁</title>
+  <style>
+    :root{--bg:#0b1220;--muted:#9ca3af;--text:#e5e7eb;--border:rgba(255,255,255,.08)}
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 25% -10%, rgba(96,165,250,.18), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(34,197,94,.12), transparent 55%),
+                  var(--bg);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:18px 16px 28px;}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:14px 14px;border:1px solid var(--border);
+      border-radius:16px;background:rgba(15,23,42,.55);backdrop-filter: blur(10px);
+    }
+    .brand{display:flex;flex-direction:column;gap:2px}
+    .brand .title{font-size:18px;font-weight:800;letter-spacing:.2px}
+    .brand .sub{font-size:12px;color:var(--muted)}
+    .panel{
+      margin-top:14px;border:1px solid var(--border);
+      border-radius:16px;background:rgba(15,23,42,.55);
+      backdrop-filter: blur(10px);overflow:hidden;
+    }
+    .panelHead{padding:14px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .panelHead .h{font-weight:800}
+    .small{font-size:12px;color:var(--muted);line-height:1.55}
+    .panelBody{padding:12px 12px 14px;}
+    .list{display:grid;grid-template-columns:1fr;gap:10px;}
+    .item{
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:rgba(17,24,39,.35);
+      padding:14px 14px;
+      cursor:pointer;
+      transition:.15s ease;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      text-decoration:none;color:var(--text);
+    }
+    .item:hover{transform:translateY(-1px);border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.08)}
+    .name{font-weight:800}
+    .arrow{color:rgba(96,165,250,.95);font-weight:800}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+    .foot{padding:10px 12px;color:var(--muted);font-size:12px;line-height:1.6;border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="title">兒科工具首頁</div>
+        <div class="sub">選擇工具後會進入下一頁；工具以 <span class="mono">sandboxed iframe</span> 載入，彼此隔離。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelHead">
+        <div class="h">工具列表</div>
+        <div class="small" id="countLabel">—</div>
+      </div>
+      <div class="panelBody">
+        <div class="list" id="list"></div>
+      </div>
+      <div class="foot">
+        若你是直接用 <span class="mono">file:///</span> 開啟，瀏覽器可能會阻擋 iframe 載入本機檔案；建議用本機伺服器或 GitHub Pages（下方訊息見 viewer 頁）。
+      </div>
+    </div>
+  </div>
+
+<script>
+  // === 只要改這裡 ===
+  const TOOLS = [
+    { name: "出生百分位（體重/身長/頭圍）", path: "./index.html" },
+    { name: "新生兒黃疸", path: "./neonate_jaundice_calculator_v3_unified_dotonly.html" }
+  ];
+
+  const list = document.getElementById("list");
+  const countLabel = document.getElementById("countLabel");
+
+  function enc(s){ return encodeURIComponent(s); }
+
+  function render(){
+    countLabel.textContent = `${TOOLS.length} 個`;
+    list.innerHTML = "";
+    TOOLS.forEach(t=>{
+      const a = document.createElement("a");
+      a.className = "item";
+      a.href = `./peds_tool_viewer.html?name=${enc(t.name)}&path=${enc(t.path)}`;
+      a.innerHTML = `<div class="name">${t.name}</div><div class="arrow">→</div>`;
+      list.appendChild(a);
+    });
+  }
+  render();
+</script>
+</body>
+</html>
